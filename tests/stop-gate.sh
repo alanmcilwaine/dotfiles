@@ -78,6 +78,15 @@ expect "the fourth failure lets the agent stop" 0 $?
 expect "and tells the human" 1 "$(grep -c 'checks still fail' "$root/out")"
 expect "and the log records it" 1 "$(grep -c 'let through with the checks still failing' "$XDG_STATE_HOME/agents/stop-gate.log")"
 
+before="$(run_count)"
+stop one
+expect "the same failing state then passes" 0 $?
+expect "without running the checks again" "$before" "$(run_count)"
+expect "and without telling the human again" 0 "$(grep -c . "$root/out")"
+echo more >"$repo/file"
+stop one
+expect "a new change to a failing tree blocks again" 2 $?
+
 mkdir "$repo/sub"
 rm "$root/fail"
 echo third >"$repo/sub/new"

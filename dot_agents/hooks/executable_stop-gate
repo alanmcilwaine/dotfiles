@@ -81,6 +81,14 @@ if [[ -e "$started_from" && "$(<"$started_from")" == "$fingerprint" ]]; then
     exit 0
 fi
 
+# After the gate has let a failing state through, the same state is not checked
+# again in this session. The human was told once, and another round of blocks
+# would repeat the same output to an agent that already could not fix it.
+released="$STATE_DIR/$session_id.released"
+if [[ -e "$released" && "$(<"$released")" == "$fingerprint" ]]; then
+    exit 0
+fi
+
 mkdir -p "$STATE_DIR"
 counter="$STATE_DIR/$session_id"
 
@@ -106,6 +114,7 @@ echo "$blocks" >"$counter"
 
 if ((blocks > MAX_BLOCKS)); then
     rm -f "$counter"
+    echo "$fingerprint" >"$released"
     record "let through with the checks still failing after $MAX_BLOCKS attempts"
     tell_human "stop-gate: checks still fail after $MAX_BLOCKS attempts, letting the agent stop. Run $checks to see why."
     exit 0
