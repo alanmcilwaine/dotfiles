@@ -93,6 +93,15 @@ echo third >"$repo/sub/new"
 stop one "$repo/sub"
 expect "a stop in a subdirectory with untracked files passes" 0 $?
 
+touch "$root/fail"
+echo fourth >"$repo/file"
+before="$(run_count)"
+AGENTS_PANEL_REVIEWER=1 stop reviewer
+expect "a panel reviewer stops on a failing tree" 0 $?
+expect "without running the checks" "$before" "$(run_count)"
+expect "and the log records it" 1 "$(grep -c 'panel reviewer' "$XDG_STATE_HOME/agents/stop-gate.log")"
+rm "$root/fail"
+
 printf '{"session_id":"two"}' | "$hooks/executable_stop-gate" >"$root/out" 2>"$root/err"
 expect "a gate that fails blocks the first time" 2 $?
 expect "and tells the agent the checks did not run" 1 "$(grep -c 'This is a bug in the gate' "$root/err")"

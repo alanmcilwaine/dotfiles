@@ -54,6 +54,14 @@ session_id="$(hook_field "$input" session_id)"
 [[ -n "$project_dir" ]] || report_crash "the hook input has no cwd"
 [[ -n "$session_id" ]] || report_crash "the hook input has no session_id"
 
+# A panel reviewer is told to change no file, so a failing tree is someone
+# else's work. Blocking it also replaces its answer with a reply to the gate.
+# The panel skill's run.sh sets the variable.
+if [[ -n "${AGENTS_PANEL_REVIEWER:-}" ]]; then
+    record "panel reviewer, so the checks did not run"
+    exit 0
+fi
+
 overlay="$(overlay_dir "$project_dir")" || exit 0
 checks="$overlay/checks.sh"
 [[ -e "$checks" ]] || exit 0
