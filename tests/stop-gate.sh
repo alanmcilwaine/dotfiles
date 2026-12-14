@@ -14,7 +14,7 @@ export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_SYSTEM=/dev/null
 mkdir -p "$HOME" "$TMPDIR"
 
 repo="$root/repo"
-overlay="$HOME/repos/dotfiles-work/agents/projects/example.com/owner/project"
+overlay="$HOME/.local/share/dt-alan-labs/agents/projects/example.com/owner/project"
 runs="$root/runs"
 mkdir -p "$overlay"
 git init -q "$repo"

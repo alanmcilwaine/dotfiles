@@ -1,9 +1,9 @@
 {{- /*
   Shared instructions for every agent harness. Private dotfiles can change them:
-    ~/repos/dotfiles-work/agents/AGENTS.replace.md   used instead of the text below
-    ~/repos/dotfiles-work/agents/AGENTS.md           added after the text below
+    ~/.local/share/dt-alan-labs/agents/AGENTS.replace.md   used instead of the text below
+    ~/.local/share/dt-alan-labs/agents/AGENTS.md           added after the text below
 */ -}}
-{{- $private := joinPath .chezmoi.homeDir "repos/dotfiles-work/agents" -}}
+{{- $private := joinPath .chezmoi.homeDir ".local/share/dt-alan-labs/agents" -}}
 {{- $replacement := joinPath $private "AGENTS.replace.md" -}}
 {{- $addition := joinPath $private "AGENTS.md" -}}
 {{- if stat $replacement -}}

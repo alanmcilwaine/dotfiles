@@ -7,7 +7,7 @@
 # Private additions for this machine, when the private dotfiles are present.
 # Git skips this include when the file is missing.
 [include]
-	path = ~/repos/dotfiles-work/gitconfig
+	path = ~/.local/share/dt-alan-labs/gitconfig
 
 # My own repositories keep the personal identity, whatever the private config
 # sets as this machine's default. These must stay after the include above.

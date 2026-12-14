@@ -2,12 +2,12 @@
 #
 # A project overlay is a personal, uncommitted layer for one repository. It
 # lives in the private dotfiles checkout, under the repository's origin URL:
-#   ~/repos/dotfiles-work/agents/projects/<host>/<owner>/<repo>/AGENTS.md   instructions
-#   ~/repos/dotfiles-work/agents/projects/<host>/<owner>/<repo>/checks.sh   gate run when the agent stops
-#   ~/repos/dotfiles-work/agents/projects/<host>/<owner>/<repo>/state.sh    optional, state the checks depend on
+#   ~/.local/share/dt-alan-labs/agents/projects/<host>/<owner>/<repo>/AGENTS.md   instructions
+#   ~/.local/share/dt-alan-labs/agents/projects/<host>/<owner>/<repo>/checks.sh   gate run when the agent stops
+#   ~/.local/share/dt-alan-labs/agents/projects/<host>/<owner>/<repo>/state.sh    optional, state the checks depend on
 # A project with no overlay skips both.
 
-readonly PRIVATE_ROOT="$HOME/repos/dotfiles-work"
+readonly PRIVATE_ROOT="$HOME/.local/share/dt-alan-labs"
 readonly STATE_DIR="${TMPDIR:-/tmp}/agents-stop-gate"
 
 require_command() {

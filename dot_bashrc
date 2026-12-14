@@ -2,6 +2,6 @@ alias clauded='claude --dangerously-skip-permissions'
 alias clean='lsof -ti tcp:8080 -sTCP:LISTEN | xargs kill'
 
 # Private additions for this machine, when the private dotfiles are present.
-if [[ -f ~/repos/dotfiles-work/bashrc ]]; then
-    source ~/repos/dotfiles-work/bashrc
+if [[ -f ~/.local/share/dt-alan-labs/bashrc ]]; then
+    source ~/.local/share/dt-alan-labs/bashrc
 fi

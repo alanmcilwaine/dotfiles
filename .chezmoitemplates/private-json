@@ -1,12 +1,14 @@
 {{- /*
   Render a JSON settings file, merged with a private fragment when one exists.
   Arguments: home (home directory), base (rendered JSON text), fragment (path
-  inside ~/repos/dotfiles-work). Private keys win, and a private array replaces the
-  whole array. Without a fragment the base is written unchanged.
+  inside ~/.local/share/dt-alan-labs). Private keys win, and a private array replaces
+  the whole array. Without a fragment the base is written unchanged. In a
+  fragment, @LABS@ stands for that folder and @HOME@ for the home directory.
 */ -}}
-{{- $fragment := joinPath .home "repos/dotfiles-work" .fragment -}}
+{{- $labs := joinPath .home ".local/share/dt-alan-labs" -}}
+{{- $fragment := joinPath $labs .fragment -}}
 {{- if stat $fragment -}}
-{{ mergeOverwrite (fromJsonc .base) (include $fragment | fromJsonc) | toPrettyJson }}
+{{ mergeOverwrite (fromJsonc .base) (include $fragment | replace "@LABS@" $labs | replace "@HOME@" .home | fromJsonc) | toPrettyJson }}
 {{- else -}}
 {{ .base }}
 {{- end -}}
