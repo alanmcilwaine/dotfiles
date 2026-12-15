@@ -1,9 +1,8 @@
 /**
- * Runs the shared agent hooks in ~/.agents/hooks, so Pi behaves like the other
- * harnesses: the project's personal instructions go into every run, and the
- * project's checks run before the agent may finish.
+ * Runs the shared session-start hook in ~/.agents/hooks, so Pi behaves like
+ * the other harnesses: the project's personal instructions go into every run.
  *
- * All logic lives in the hook scripts. This file only translates Pi's events.
+ * All logic lives in the hook script. This file only translates Pi's event.
  */
 
 import { spawn } from "node:child_process";
@@ -12,7 +11,6 @@ import { join } from "node:path";
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 
 const HOOKS_DIR = join(homedir(), ".agents", "hooks");
-const EXIT_BLOCK = 2;
 
 interface HookResult {
 	code: number | null;
@@ -49,30 +47,6 @@ export default function agentHooks(pi: ExtensionAPI) {
 			event.systemPromptOptions.sections.project_overlay = instructions;
 		} else {
 			delete event.systemPromptOptions.sections.project_overlay;
-		}
-	});
-
-	pi.on("agent_before_settle", async (event, ctx) => {
-		if (event.outcome !== "completed") return;
-
-		const result = await runHook("stop-gate", ctx.cwd, ctx.sessionManager.getSessionId());
-		if (result.code === EXIT_BLOCK) {
-			return {
-				entries: [
-					...event.entries,
-					{ type: "custom_message", customType: "stop-gate", content: result.stderr.trim(), display: true },
-				],
-				continue: true,
-			};
-		}
-		if (result.code !== 0) {
-			throw new Error(`stop-gate hook failed: ${result.stderr.trim()}`);
-		}
-
-		// The gate prints a JSON systemMessage when it gives up after repeated failures.
-		const notice = result.stdout.trim();
-		if (notice && ctx.hasUI) {
-			ctx.ui.notify(JSON.parse(notice).systemMessage, "warning");
 		}
 	});
 }
