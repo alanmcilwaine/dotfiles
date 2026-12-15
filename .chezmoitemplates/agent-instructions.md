@@ -15,7 +15,7 @@
 - Keep explanations concise and practical.
 - Preserve unrelated changes in the working directory.
 - Don't add `Co-Authored-By` trailers to commits. They are noise in repositories.
-- Always consult my knowledge wiki at `~/wiki`. It is the best entrypoint for context on my work, tooling, opinions and me.
+- Consult my knowledge wiki at `~/wiki` when a task touches my work, tooling or opinions. It is the best entrypoint for that context.
 
 ## Personal learning
 

@@ -143,7 +143,7 @@ Alan's language rules (the unslop skill's local additions) bind every deliverabl
 
 ## Sentence rhythm, measured
 
-Added 2026-09-10 from seven decision records that Codex on gpt-6-astra rewrote without changing their content. The rewrite kept the word count, raised the sentence count by 30 per cent, and cut commas per sentence by 40 per cent. These rules encode what it did. `check.py` enforces the first two.
+These rules keep the word count, raise the sentence count, and cut commas per sentence. `check.py` enforces the first two.
 
 1. Aim for a mean of 12 to 14 words per sentence in explanation prose. Twenty is the ceiling.
 2. A comma followed by so, and, which, or but that joins two clauses becomes a full stop. Keep the comma for a list.
