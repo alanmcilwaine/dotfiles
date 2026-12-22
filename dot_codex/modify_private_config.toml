@@ -2,6 +2,12 @@
 {{- $config := fromToml .chezmoi.stdin -}}
 {{- $sandbox := get $config "sandbox_workspace_write" | default dict -}}
 {{- $roots := get $sandbox "writable_roots" | default list -}}
-{{- $roots = append $roots (joinPath .chezmoi.homeDir "wiki") | uniq -}}
+{{- $roots = append $roots (joinPath .chezmoi.homeDir "wiki") -}}
+{{- $caches := dict "darwin" "Library/Caches" "linux" ".cache" -}}
+{{- if hasKey $caches .chezmoi.os -}}
+{{-   $cache := joinPath .chezmoi.homeDir (get $caches .chezmoi.os) -}}
+{{-   $roots = concat $roots (list (joinPath $cache "go-build") (joinPath $cache "golangci-lint")) -}}
+{{- end -}}
+{{- $roots = uniq $roots -}}
 {{- $config = $config | setValueAtPath "sandbox_workspace_write.writable_roots" $roots -}}
 {{- $config | setValueAtPath "notice.fast_default_opt_out" true | toToml -}}
