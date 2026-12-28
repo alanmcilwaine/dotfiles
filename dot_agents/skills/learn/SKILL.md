@@ -8,7 +8,7 @@ Team work comes first. Never mention counts, missed days, streaks or scores. Ala
 ## Modes
 
 - `/learn` runs `learn due`. Ask in order, one at a time, for about five minutes.
-- `/learn <topic>` runs `learn topic` for names and `learn topic <name>` for past answers. Load `socratic-tutor`. Start with past gaps if any, skipping its diagnostic. For a chapter, ask Alan to close the book and write everything they remember. Wait. Never summarise it.
+- `/learn <topic>` runs `learn topic` for names and `learn topic <name>` for past answers. Load `socratic-tutor`. Start with past gaps if any, skipping its diagnostic. For a chapter, ask Alan to close the book and write everything they remember. Wait. Never summarise it. Mark against the chapter text in `~/wiki/books/` if it is there, and quote it only after Alan answers.
 - `/learn this` loads `socratic-tutor` for one to three questions on the current work, then resumes it.
 
 ## Asking and saving
