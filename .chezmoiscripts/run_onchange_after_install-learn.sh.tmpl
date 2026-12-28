@@ -1,0 +1,12 @@
+{{ if ne .chezmoi.os "windows" -}}
+#!/bin/bash
+# Builds the learn command. It runs again when a source file changes:
+{{ range glob (joinPath .chezmoi.sourceDir "dot_agents/skills/learn/cli/*") -}}
+# {{ base . }} {{ include . | sha256sum }}
+{{ end -}}
+set -euo pipefail
+
+mkdir -p "$HOME/.local/bin"
+cd "$HOME/.agents/skills/learn/cli"
+go build -o "$HOME/.local/bin/learn" .
+{{ end -}}
