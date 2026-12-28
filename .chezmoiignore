@@ -23,3 +23,7 @@ Library/Application Support/Code
 Library
 {{ end }}
 tests
+
+{{ if stat (joinPath .chezmoi.homeDir ".local/share/dt-alan-labs") }}
+.agents/skills/brave-search
+{{ end }}
